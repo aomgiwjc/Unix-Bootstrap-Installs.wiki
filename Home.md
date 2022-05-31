@@ -1,0 +1,1 @@
+This is the Unix Bootstrap Installs document GitHub site. Here, I will provide links to YouTube videos and text step-by-step instructions of how to install your favorite Linux distributions entirely from the command line and a live CD.
