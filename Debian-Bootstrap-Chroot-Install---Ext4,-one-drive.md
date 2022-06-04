@@ -59,7 +59,8 @@ Latest update: May 31, 2022
 * DEBIAN: `apt install linux-image-amd64 sudo ntp network-manager vim intel-microcode`
 * UBUNTU: `apt install linux-image-generic sudo network-manager vim intel-microcode build-essential gdm3 gnome-shell-common gnome-terminal human-theme`
 * Set up fstab  
-`cp /proc/mounts /etc/fstab`
+`cp /proc/mounts /etc/fstab`  
+`vi /etc/fstab`
 * Remove all the lines in /etc/fstab that refer to proc, sys, devtmpfs and pts.
 * Replace references to /dev/sdXX, /dev/nvmeXnYpZ, etc. with their respective UUID, which can be found by running blkid. [NOTE: PARTUUID is nice, but doesn’t work with Btrfs.] Remove the quotation marks.
 * Example: `UUID=ffe9419a-500c-9c49-816f-41aebf92b55e`
