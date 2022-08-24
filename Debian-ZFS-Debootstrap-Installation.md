@@ -17,6 +17,7 @@ Latest update: Aug. 23, 2022
 `modprobe zfs`
 * Find your partitions with lsblk and blkid
 * Go into each with fdisk /dev/sdX. (We will use sda for the remainder of the breakdown)
+
 * Create three partitions:
 * A 512M partition with the EFI label.
 * A 1G partition with a Linux Filesystem label.
@@ -27,17 +28,17 @@ Latest update: Aug. 23, 2022
 * mkfs.vfat /dev/sda1.
 * Mkfs.ext4 /dev/sda2
 * mkswap /dev/sda3
-* Make your zpool from your fourth partition. This is a basic zpool setup here, but feel free to update and increase complexity. Find your partuuid from blkid, then use that to create.
-* zpool create -O compression=lz4 zroot PARTUUID
-* zfs create zroot/ROOT
-* zfs create zroot/ROOT/debian
+* Make your zpool from your fourth partition. This is a basic zpool setup here, but feel free to update and increase complexity. Find your partuuid from blkid, then use that to create.  
+`zpool create -O compression=lz4 zroot PARTUUID`
+`zfs create zroot/ROOT`
+`zfs create zroot/ROOT/debian`
 * Make your boot folders and mount them.
-* mkdir /zroot/ROOT/debian/boot
-* mount /dev/sda2 /zroot/ROOT/debian/boot
-* mkdir /zroot/ROOT/debian/boot/efi
-* mount /dev/sda1 /zroot/ROOT/debian/boot/efi
+`mkdir /zroot/ROOT/debian/boot`
+`mount /dev/sda2 /zroot/ROOT/debian/boot`
+`mkdir /zroot/ROOT/debian/boot/efi`
+`mount /dev/sda1 /zroot/ROOT/debian/boot/efi`
 
-Install the system
+## Install the system
 Install debootstrap
 apt install debootstrap
 Run debootstrap (here, we’re assuming we’re installing Ubuntu 21.04, Hirsute Hippo).
@@ -50,9 +51,9 @@ Mount the pseudo-filesystems
 for dir in sys dev proc; do mount --rbind /$dir /zroot/ROOT/debian/$dir && mount --make-rslave /zroot/ROOT/debian/$dir ; done
 cp /etc/resolv.conf /zroot/ROOT/debian/etc/
 Time to chroot.
-chroot /mnt /bin/bash
+chroot /zroot/ROOT/debian /bin/bash
 
-Getting the System Running
+## Getting the System Running
 Update apt. 
 NOTE: Make sure you have the right distro installed. Change ‘bullseye’ to ‘sid’ in /etc/apt/sources.list, for example.
 apt update && apt upgrade
