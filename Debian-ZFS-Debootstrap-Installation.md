@@ -25,8 +25,8 @@ Latest update: Aug. 23, 2022
 * A third partition taking up the remaining space with a Linux label.
 * Write the disk with w.
 * Make the file systems for swap, boot and efi.  
-`mkfs.vfat /dev/sda1`
-`mkfs.ext4 /dev/sda2`
+`mkfs.vfat /dev/sda1`  
+`mkfs.ext4 /dev/sda2`  
 `mkswap /dev/sda3`
 * Make your zpool from your fourth partition. This is a basic zpool setup here, but feel free to update and increase complexity. Find your partuuid from blkid, then use that to create.  
 `zpool create -O compression=lz4 zroot PARTUUID`  
@@ -72,7 +72,7 @@ Latest update: Aug. 23, 2022
 * Set up fstab  
 `cp /proc/mounts /etc/fstab`
 * Remove lines in /etc/fstab that refer to proc, sys, devtmpfs and pts.
-* Replace references to /dev/sdXX, /dev/nvmeXnYpZ, etc. with their respective UUID, which can be found by running blkid. [NOTE: PARTUUID is nice, but doesn’t work with Btrfs.] **Don't touch the line about zroot.**
+* Replace references to /dev/sdXX, /dev/nvmeXnYpZ, etc. with their respective UUID, which can be found by running blkid. **Don't touch the line about zroot.**
 * Example: UUID=ffe9419a-500c-9c49-816f-41aebf92b55e
 * Change the last number in each line to 1 for the / and 2 for the /boot/efi.
 * Change tmpfs folder to /tmp.
